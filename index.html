@@ -1,14 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" id="htmlRoot">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anton Maurer</title>
+<title>Anton Maurer — Software Developer &amp; AI Enthusiast</title>
+<meta name="description" content="Anton Maurer — software developer with 10+ years of experience, creator of Progressive Chat, a fast C++ Matrix client. Projects, skills and contact.">
+<meta name="theme-color" content="#0f1117">
+<meta name="author" content="Anton Maurer">
+<link rel="canonical" href="https://maureranton.com/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Anton Maurer — Software Developer &amp; AI Enthusiast">
+<meta property="og:description" content="Software developer with 10+ years of experience, creator of Progressive Chat, a fast C++ Matrix client.">
+<meta property="og:url" content="https://maureranton.com/">
+<meta property="og:image" content="https://maureranton.com/favicon.svg">
+<meta name="twitter:card" content="summary">
 <style>
   :root {
     --bg: #0f1117; --surface: #1a1d2e; --surface2: #242842; --border: #2e3354;
     --text: #e2e4f0; --text-dim: #8b8fa8; --accent: #6c5ce7; --green: #00cec9;
-    --orange: #fdcb6e; --pink: #fd79a8; --blue: #74b9ff;
+    --orange: #fdcb6e; --pink: #fd79a8; --blue: #74b9ff; --red: #ff6b6b;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
@@ -26,16 +37,19 @@
 
   .section { margin-bottom: 40px; }
   .section h2 { font-size: 1rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
-  .section p { color: var(--text-dim); line-height: 1.7; font-size: 0.92rem; }
+  .section p { color: var(--text-dim); line-height: 1.7; font-size: 0.92rem; user-select: text; }
 
   .projects { display: grid; gap: 12px; }
   .project-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px;
-    transition: border-color 0.2s; text-decoration: none; color: inherit; display: block;
+    transition: border-color 0.2s; text-decoration: none; color: inherit; display: flex; gap: 16px; align-items: center;
   }
   .project-card:hover { border-color: var(--accent); }
-  .project-card .pj-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
-  .project-card .pj-desc { color: var(--text-dim); font-size: 0.82rem; }
+  .project-card .pj-icon { width: 48px; height: 48px; flex-shrink: 0; border-radius: 10px; object-fit: contain; }
+  .project-card .pj-icon svg { width: 48px; height: 48px; border-radius: 10px; }
+  .project-card .pj-body { min-width: 0; user-select: text; }
+  .project-card .pj-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; user-select: text; }
+  .project-card .pj-desc { color: var(--text-dim); font-size: 0.82rem; user-select: text; }
 
   .skills { display: flex; flex-wrap: wrap; gap: 8px; }
   .skill-tag {
@@ -43,7 +57,20 @@
     padding: 4px 12px; font-size: 0.8rem; color: var(--text-dim);
   }
 
+  .lang-switch { color: var(--text-dim); font-size: 0.75rem; }
+  .lang-switch a {
+    color: var(--text-dim); text-decoration: none; cursor: pointer; margin: 0 2px;
+  }
+  .lang-switch a:hover { color: var(--text); border-bottom: 1px solid var(--accent); }
+  .lang-switch a.active { color: var(--text); }
+
   .error { color: var(--red); font-size: 0.85rem; text-align: center; padding: 20px; }
+
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .skip-link { position: absolute; left: -9999px; }
+  .skip-link:focus { position: fixed; left: 20px; top: 12px; z-index: 10; background: var(--surface); color: var(--text); padding: 8px 16px; border: 1px solid var(--accent); border-radius: 8px; text-decoration: none; }
+  noscript .fallback { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; text-align: center; font-size: 0.9rem; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
   @media (max-width: 600px) {
     .container { padding: 40px 16px; }
@@ -52,57 +79,124 @@
 </style>
 </head>
 <body>
-<div class="container">
+<a class="skip-link" href="#main">Skip to content</a>
+<main class="container" id="main">
 
   <div class="profile" id="profile"></div>
   <div id="about" class="section"></div>
   <div id="projects" class="section"></div>
   <div id="skills" class="section"></div>
 
-</div>
+  <noscript>
+    <div class="fallback section">
+      <p style="margin-bottom:8px">This page builds itself from <code>content.json</code> and needs JavaScript enabled.</p>
+      <p>In the meantime: <a href="https://github.com/MaurerAnton" style="color:var(--accent)">github.com/MaurerAnton</a></p>
+    </div>
+  </noscript>
+
+  <div id="footer" style="text-align:center;margin-top:60px;padding-bottom:20px">
+    <div id="langSwitch" style="margin-bottom:12px"></div>
+    <div id="footerText"></div>
+  </div>
+</main>
 
 <script>
-const CONTENT_URL = 'content.json';
+const LANGS = { en:'English', de:'Deutsch', ru:'Русский', es:'Español', fr:'Français' };
+const SECTION_LABELS = { en:{ about:'About', projects:'Projects', skills:'Skills' },
+  de:{ about:'Über mich', projects:'Projekte', skills:'Fähigkeiten' },
+  ru:{ about:'Обо мне', projects:'Проекты', skills:'Навыки' },
+  es:{ about:'Sobre mí', projects:'Proyectos', skills:'Habilidades' },
+  fr:{ about:'À propos', projects:'Projets', skills:'Compétences' } };
 
 function escHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 
-async function init() {
-  try {
-    const resp = await fetch(CONTENT_URL);
-    if (!resp.ok) throw new Error('content.json HTTP ' + resp.status);
-    const c = await resp.json();
+const LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+             set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
 
-    document.title = c.name;
+// ?lang=de wins over the stored choice, so a language can be shared by link
+const langParam = new URLSearchParams(location.search).get('lang');
+let currentLang = (langParam && LANGS[langParam]) ? langParam : (LS.get('lang') || 'en');
+if (!LANGS[currentLang]) currentLang = 'en';
+
+function renderLangSwitch() {
+  const labels = { en:'Language?', de:'Sprache?', ru:'Язык?', es:'¿Idioma?', fr:'Langue ?' };
+  document.getElementById('langSwitch').innerHTML = `<p style="color:var(--text-dim);font-size:0.75rem;line-height:1.6;margin-bottom:6px">${labels[currentLang]} ` + Object.entries(LANGS)
+    .map(([k,v]) => `<a class="${k===currentLang?'active':''}" onclick="switchLang('${k}')">${v}</a>`).join(' · ') + `</p>`;
+}
+
+function switchLang(lang) {
+  currentLang = lang;
+  LS.set('lang', lang);
+  document.getElementById('htmlRoot').lang = lang;
+  const url = new URL(location.href);
+  url.searchParams.set('lang', lang);
+  history.replaceState(null, '', url);
+  renderLangSwitch();
+  loadContent();
+}
+
+// Try the requested language, then English, then the plain fallback file
+async function fetchContent(lang) {
+  const candidates = [`content.${lang}.json`, 'content.en.json', 'content.json'];
+  let lastErr = 'no candidates';
+  for (const url of candidates) {
+    try {
+      const resp = await fetch(url);
+      if (!resp.ok) { lastErr = url + ' HTTP ' + resp.status; continue; }
+      return { data: await resp.json(), url };
+    } catch (e) { lastErr = url + ': ' + e.message; }
+  }
+  throw new Error(lastErr);
+}
+
+async function loadContent() {
+  try {
+    const { data: c } = await fetchContent(currentLang);
+    const L = SECTION_LABELS[currentLang];
+
+    document.title = c.name + (c.title ? ' — ' + c.title : '');
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc && c.about) desc.setAttribute('content', c.about.slice(0, 160));
 
     document.getElementById('profile').innerHTML = `
       <h1>${escHtml(c.name)}</h1>
       <div class="title">${escHtml(c.title)}</div>
       <div class="links">
         <a href="${escHtml(c.github)}">GitHub</a>
-        <a href="mailto:${escHtml(c.email)}">Email</a>
+        ${c.blog ? `<a href="${escHtml(c.blog)}">Blog</a>` : ''}
+        ${c.email ? `<a href="mailto:${escHtml(c.email)}">Email</a>` : ''}
       </div>`;
 
     if (c.about) {
-      document.getElementById('about').innerHTML = `<h2>About</h2><p>${escHtml(c.about)}</p>`;
+      document.getElementById('about').innerHTML = `<h2>${L.about}</h2><p>${escHtml(c.about)}</p>`;
     }
 
     if (c.projects && c.projects.length) {
-      document.getElementById('projects').innerHTML = `<h2>Projects</h2><div class="projects">` +
-        c.projects.map(p => `<a class="project-card" href="${escHtml(p.url)}" target="_blank"><div class="pj-name">${escHtml(p.name)}</div><div class="pj-desc">${escHtml(p.description)}</div></a>`).join('') +
+      document.getElementById('projects').innerHTML = `<h2>${L.projects}</h2><div class="projects">` +
+        c.projects.map(p => `<a class="project-card" href="${escHtml(p.url)}" target="_blank">${p.icon ? `<img class="pj-icon" src="${escHtml(p.icon)}" alt="">` : ''}<div class="pj-body"><div class="pj-name">${escHtml(p.name)}</div><div class="pj-desc">${escHtml(p.description)}</div></div></a>`).join('') +
         `</div>`;
     }
 
     if (c.skills && c.skills.length) {
-      document.getElementById('skills').innerHTML = `<h2>Skills</h2><div class="skills">` +
+      document.getElementById('skills').innerHTML = `<h2>${L.skills}</h2><div class="skills">` +
         c.skills.map(s => `<span class="skill-tag">${escHtml(s)}</span>`).join('') + `</div>`;
     }
 
+    document.getElementById('footerText').innerHTML = c.footer
+      ? `<p style="color:var(--text-dim);font-size:0.75rem;line-height:1.6">${escHtml(c.footer)} ${c.footer_url && c.footer_link ? `<a href="${escHtml(c.footer_url)}" style="color:var(--accent);text-decoration:none;border-bottom:1px solid var(--border)">${escHtml(c.footer_link)}</a>` : ''}</p>`
+      : '';
+
   } catch (e) {
-    document.getElementById('profile').innerHTML = `<div class="error">Failed to load content: ${escHtml(e.message)}</div>`;
+    const hint = location.protocol === 'file:'
+      ? 'Opened from disk: browsers block fetch() on file://. Run <code>python3 -m http.server</code> in this folder and open http://localhost:8000/'
+      : 'Content could not be loaded.';
+    document.getElementById('profile').innerHTML =
+      `<div class="error">Failed to load content: ${escHtml(e.message)}<br><span style="color:var(--text-dim)">${hint}</span></div>`;
   }
 }
 
-init();
+renderLangSwitch();
+loadContent();
 </script>
 </body>
 </html>
