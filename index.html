@@ -118,6 +118,9 @@ const langParam = new URLSearchParams(location.search).get('lang');
 let currentLang = (langParam && LANGS[langParam]) ? langParam : (LS.get('lang') || 'en');
 if (!LANGS[currentLang]) currentLang = 'en';
 
+// Keep <html lang> truthful from the start — ?lang=fr must not report lang="en"
+document.getElementById('htmlRoot').lang = currentLang;
+
 function renderLangSwitch() {
   const labels = { en:'Language?', de:'Sprache?', ru:'Язык?', es:'¿Idioma?', fr:'Langue ?' };
   document.getElementById('langSwitch').innerHTML = `<p style="color:var(--text-dim);font-size:0.75rem;line-height:1.6;margin-bottom:6px">${labels[currentLang]} ` + Object.entries(LANGS)
