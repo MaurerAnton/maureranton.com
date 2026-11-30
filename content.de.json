@@ -16,10 +16,14 @@
       "icon": "pc-icon.svg"
     },
     {
-      "name": "Projectforge",
-      "description": "Verbesserungsvorschläge für die Architektur dieser Kotlin-Webanwendung von Micromata GmbH.",
-      "url": "http://projectforge.org",
-      "icon": "https://projectforge.org/uploads/logo_projectforge.gif"
+      "name": "Fahrsim Baunatal",
+      "description": "Freier 3D-Fahrschulsimulator im Browser — deutsche Verkehrsregeln im echten Straßennetz üben, ohne Installation, ohne Konto, ohne Tracking.",
+      "url": "https://maureranton.github.io/driving-simulator/"
+    },
+    {
+      "name": "Fahrsim Baunatal 2",
+      "description": "Derselbe Simulator, in C++ neu geschrieben und nach WebAssembly übersetzt — gleiche Karten, gleiches Bild, deutlich weniger Rechenarbeit.",
+      "url": "https://maureranton.github.io/driving-simulator.cpp/"
     },
     {
       "name": "Nischenprojekte",
