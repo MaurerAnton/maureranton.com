@@ -5,31 +5,39 @@
   "email": "developer@maureranton.com",
   "github": "https://github.com/MaurerAnton",
   "blog": "https://maureranton.com/blog/",
-  "footer": "Эта страница весит менее 14 КБ.",
+  "footer": "Эта страница весит менее 14 КБ без изображений.",
   "footer_link": "Почему это важно?",
   "footer_url": "https://maureranton.com/14kb",
-  "projects": [
-    {
-      "name": "Progressive Chat",
-      "description": "Создатель быстрого и функционального C++ клиента для Matrix — децентрализованного, защищённого и свободного мессенджера.",
-      "url": "https://progressive.chat",
-      "icon": "pc-icon.svg"
-    },
-    {
-      "name": "Fahrsim Baunatal",
-      "description": "Бесплатный 3D-симулятор автошколы в браузере — практикуйте немецкие ПДД на реальной дорожной сети: без установки, без аккаунта, без трекинга.",
-      "url": "https://maureranton.github.io/driving-simulator/"
-    },
+  "current": [
     {
       "name": "Fahrsim Baunatal 2",
-      "description": "Тот же симулятор, переписанный на C++ и скомпнилированный в WebAssembly — те же карты и картинка, значительно меньше нагрузки на процессор.",
-      "url": "https://maureranton.github.io/driving-simulator.cpp/"
+      "description": "Учись водить по улицам, которые действительно знаешь. Эта бесплатная браузерная игра превращает реальный мир в свою карту: тренируй сложные перекрёстки, узкие улицы и трудные места своего города до того, как встретишь их вживую. Чистый C++26, скомпилированный в WebAssembly, с собственным рендерером WebGL 2: быстро, плавно, без установки и аккаунта. Нажми на название и садись за руль.",
+      "url": "https://maureranton.github.io/driving-simulator.cpp/",
+      "images": [
+        "fahrsim-baunatal-2.png"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Fahrsim Baunatal 1",
+      "description": "Оригинальная версия на TypeScript — тот же 3D-симулятор автошколы на реальных улицах, но нагружает процессор сильнее, чем версия на C++.",
+      "url": "https://maureranton.github.io/driving-simulator/",
+      "icon": "fahrsim.svg"
     },
     {
       "name": "Нишевые проекты",
       "description": "Прикладные решения на Java, Python, JS, Go и других языках — инструменты для реальных задач.",
       "url": "https://github.com/MaurerAnton",
       "icon": "https://upload.wikimedia.org/wikipedia/commons/9/93/GPLv3_Logo.svg"
+    }
+  ],
+  "planned": [
+    {
+      "name": "Progressive Chat",
+      "description": "Быстрый и функциональный C++-чат для оркестрации ИИ-агентов — BYOK, чистый C++26, в вебе, на мобильных (Android) и десктопе.",
+      "url": "https://progressive.chat",
+      "icon": "pc-icon.svg"
     }
   ],
   "skills": ["Гибкая разработка", "Работа в команде", "Машинное обучение", "ООП и Функциональное программирование", "Высокопроизводительные вычисления", "Клиент-серверная архитектура", "Мобильные, десктопные и веб-приложения"]

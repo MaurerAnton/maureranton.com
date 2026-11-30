@@ -5,31 +5,39 @@
   "email": "developer@maureranton.com",
   "github": "https://github.com/MaurerAnton",
   "blog": "https://maureranton.com/blog/",
-  "footer": "Cette page pèse moins de 14 Ko.",
+  "footer": "Cette page pèse moins de 14 Ko sans images.",
   "footer_link": "Pourquoi est-ce important ?",
   "footer_url": "https://maureranton.com/14kb",
-  "projects": [
-    {
-      "name": "Progressive Chat",
-      "description": "Créateur d'un client C++ rapide et fonctionnel pour Matrix — un messager décentralisé, sécurisé et libre.",
-      "url": "https://progressive.chat",
-      "icon": "pc-icon.svg"
-    },
-    {
-      "name": "Fahrsim Baunatal",
-      "description": "Simulateur d’auto-école 3D gratuit dans le navigateur — révisez le code de la route allemand sur de vraies rues, sans installation, sans compte et sans suivi.",
-      "url": "https://maureranton.github.io/driving-simulator/"
-    },
+  "current": [
     {
       "name": "Fahrsim Baunatal 2",
-      "description": "Le même simulateur réécrit en C++ et compilé en WebAssembly — mêmes cartes et mêmes images, bien moins de travail pour le processeur.",
-      "url": "https://maureranton.github.io/driving-simulator.cpp/"
+      "description": "Apprends à conduire dans les rues que tu connais vraiment. Ce jeu de navigateur gratuit fait du monde réel sa carte : entraîne-toi sur les carrefours délicats, les ruelles étroites et les points difficiles de ta ville avant de les rencontrer pour de vrai. C++26 pur compilé en WebAssembly, avec son propre moteur de rendu WebGL 2 : rapide, fluide, sans installation, sans compte. Clique sur le nom et prends le volant.",
+      "url": "https://maureranton.github.io/driving-simulator.cpp/",
+      "images": [
+        "fahrsim-baunatal-2.png"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Fahrsim Baunatal 1",
+      "description": "La version originale en TypeScript — le même simulateur d’auto-école 3D sur de vraies rues, mais elle demande plus de travail au processeur que la version C++.",
+      "url": "https://maureranton.github.io/driving-simulator/",
+      "icon": "fahrsim.svg"
     },
     {
       "name": "Projets de niche",
       "description": "Solutions appliquées en Java, Python, JS, Go et autres langages — outils pour des problèmes concrets.",
       "url": "https://github.com/MaurerAnton",
       "icon": "https://upload.wikimedia.org/wikipedia/commons/9/93/GPLv3_Logo.svg"
+    }
+  ],
+  "planned": [
+    {
+      "name": "Progressive Chat",
+      "description": "Un chat C++ rapide et fonctionnel pour orchestrer des agents IA — BYOK, C++26 pur, sur le web, mobile (Android) et bureau.",
+      "url": "https://progressive.chat",
+      "icon": "pc-icon.svg"
     }
   ],
   "skills": ["Développement Agile", "Travail d'Équipe", "Apprentissage Automatique", "POO et Programmation Fonctionnelle", "Calcul Haute Performance", "Architecture Client-Serveur", "Apps Mobiles, Bureau et Web"]

@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anton Maurer — Software Developer &amp; AI Enthusiast</title>
-<meta name="description" content="Anton Maurer — software developer with 10+ years of experience, creator of Progressive Chat, a fast C++ Matrix client. Projects, skills and contact.">
+<meta name="description" content="Anton Maurer — software developer with 10+ years of experience, creator of Progressive Chat, a fast C++ chat for orchestrating AI agents (planned for 2027). Projects, skills and contact.">
 <meta name="theme-color" content="#0f1117">
 <meta name="author" content="Anton Maurer">
 <link rel="canonical" href="https://maureranton.com/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Anton Maurer — Software Developer &amp; AI Enthusiast">
-<meta property="og:description" content="Software developer with 10+ years of experience, creator of Progressive Chat, a fast C++ Matrix client.">
+<meta property="og:description" content="Software developer with 10+ years of experience, creator of Progressive Chat, a fast C++ chat for orchestrating AI agents (planned for 2027).">
 <meta property="og:url" content="https://maureranton.com/">
 <meta property="og:image" content="https://maureranton.com/favicon.svg">
 <meta name="twitter:card" content="summary">
@@ -51,6 +51,17 @@
   .project-card .pj-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; user-select: text; }
   .project-card .pj-desc { color: var(--text-dim); font-size: 0.82rem; user-select: text; }
 
+  .featured { background: var(--surface); border: 1px solid var(--accent); border-radius: 10px; padding: 18px 20px; display: flex; gap: 16px; align-items: flex-start; }
+  .featured .pj-body { min-width: 0; }
+  .featured .pj-icon { width: 64px; height: 64px; flex-shrink: 0; border-radius: 10px; object-fit: contain; }
+  .featured .pj-icon svg { width: 64px; height: 64px; }
+  .featured .pj-name { font-size: 1.1rem; margin-bottom: 6px; }
+  .featured .pj-desc { color: var(--text); font-size: 0.9rem; line-height: 1.6; }
+  .pj-shots { margin-top: 12px; display: grid; gap: 8px; }
+  .pj-shots img { width: 100%; border-radius: 8px; border: 1px solid var(--border); display: block; }
+  .featured-name a { color: inherit; text-decoration: none; }
+  .featured-name a:hover { color: var(--accent); }
+
   .skills { display: flex; flex-wrap: wrap; gap: 8px; }
   .skill-tag {
     background: var(--surface2); border: 1px solid var(--border); border-radius: 6px;
@@ -84,7 +95,9 @@
 
   <div class="profile" id="profile"></div>
   <div id="about" class="section"></div>
+  <div id="current" class="section"></div>
   <div id="projects" class="section"></div>
+  <div id="planned" class="section"></div>
   <div id="skills" class="section"></div>
 
   <noscript>
@@ -102,11 +115,11 @@
 
 <script>
 const LANGS = { en:'English', de:'Deutsch', ru:'Русский', es:'Español', fr:'Français' };
-const SECTION_LABELS = { en:{ about:'About', projects:'Projects', skills:'Skills' },
-  de:{ about:'Über mich', projects:'Projekte', skills:'Fähigkeiten' },
-  ru:{ about:'Обо мне', projects:'Проекты', skills:'Навыки' },
-  es:{ about:'Sobre mí', projects:'Proyectos', skills:'Habilidades' },
-  fr:{ about:'À propos', projects:'Projets', skills:'Compétences' } };
+const SECTION_LABELS = { en:{ about:'About', current:'Current project', projects:'Previous projects', planned:'Planned for 2027', skills:'Skills' },
+  de:{ about:'Über mich', current:'Aktuelles Projekt', projects:'Frühere Projekte', planned:'Geplant für 2027', skills:'Fähigkeiten' },
+  ru:{ about:'Обо мне', current:'Текущий проект', projects:'Прежние проекты', planned:'Запланировано на 2027', skills:'Навыки' },
+  es:{ about:'Sobre mí', current:'Proyecto actual', projects:'Proyectos anteriores', planned:'Previsto para 2027', skills:'Habilidades' },
+  fr:{ about:'À propos', current:'Projet actuel', projects:'Projets antérieurs', planned:'Prévu pour 2027', skills:'Compétences' } };
 
 function escHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 
@@ -174,10 +187,30 @@ async function loadContent() {
       document.getElementById('about').innerHTML = `<h2>${L.about}</h2><p>${escHtml(c.about)}</p>`;
     }
 
+    const card = p => `<a class="project-card" href="${escHtml(p.url)}" target="_blank">${p.icon ? `<img class="pj-icon" src="${escHtml(p.icon)}" alt="">` : ''}<div class="pj-body"><div class="pj-name">${escHtml(p.name)}</div><div class="pj-desc">${escHtml(p.description)}</div></div></a>`;
+
+    const currentEl = document.getElementById('current');
+    if (c.current && c.current.length) {
+      currentEl.innerHTML = `<h2>${L.current}</h2>` + c.current.map(p => `<div class="featured">
+          ${p.icon ? `<img class="pj-icon" src="${escHtml(p.icon)}" alt="">` : ''}
+          <div class="pj-body">
+            <div class="pj-name featured-name"><a href="${escHtml(p.url)}" target="_blank">${escHtml(p.name)}</a></div>
+            <div class="pj-desc">${escHtml(p.description)}</div>
+            ${(p.images && p.images.length) ? `<div class="pj-shots">` + p.images.map(im => `<img src="${escHtml(im)}" alt="${escHtml(p.name)}">`).join('') + `</div>` : ''}
+          </div>
+        </div>`).join('');
+    } else { currentEl.innerHTML = ''; }
     if (c.projects && c.projects.length) {
       document.getElementById('projects').innerHTML = `<h2>${L.projects}</h2><div class="projects">` +
-        c.projects.map(p => `<a class="project-card" href="${escHtml(p.url)}" target="_blank">${p.icon ? `<img class="pj-icon" src="${escHtml(p.icon)}" alt="">` : ''}<div class="pj-body"><div class="pj-name">${escHtml(p.name)}</div><div class="pj-desc">${escHtml(p.description)}</div></div></a>`).join('') +
-        `</div>`;
+        c.projects.map(card).join('') + `</div>`;
+    }
+
+    const plannedEl = document.getElementById('planned');
+    if (c.planned && c.planned.length) {
+      plannedEl.innerHTML = `<h2>${L.planned}</h2><div class="projects">` +
+        c.planned.map(card).join('') + `</div>`;
+    } else {
+      plannedEl.innerHTML = '';
     }
 
     if (c.skills && c.skills.length) {
