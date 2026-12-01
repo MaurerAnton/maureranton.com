@@ -34,7 +34,7 @@
   ],
   "planned": [
     {
-      "name": "Progressive Chat 2027",
+      "name": "Progressive Chat",
       "description": "Un chat C++ rapide et fonctionnel pour orchestrer des agents IA — BYOK, C++26 pur, sur le web, mobile (Android) et bureau.",
       "url": "https://progressive.chat",
       "icon": "pc-icon.svg"
