@@ -10,9 +10,9 @@
   "footer_url": "https://maureranton.com/14kb",
   "current": [
     {
-      "name": "Fahrsim Baunatal 2",
+      "name": "DriveSim: Твои Улицы",
       "description": "Учись водить по улицам, которые действительно знаешь. Эта бесплатная браузерная игра превращает реальный мир в свою карту: тренируй сложные перекрёстки, узкие улицы и трудные места своего города до того, как встретишь их вживую. Чистый C++26, скомпилированный в WebAssembly, с собственным рендерером WebGL 2: быстро, плавно, без установки и аккаунта. Нажми на название и садись за руль.",
-      "url": "https://maureranton.github.io/driving-simulator.cpp/",
+      "url": "https://drivesim.org",
       "images": [
         "fahrsim-baunatal-2.png"
       ]

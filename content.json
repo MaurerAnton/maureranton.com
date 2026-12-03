@@ -10,9 +10,9 @@
   "footer_url": "https://maureranton.com/14kb",
   "current": [
     {
-      "name": "Fahrsim Baunatal 2",
+      "name": "DriveSim: Your Streets",
       "description": "Learn to drive on the streets you actually know. This free browser game turns the real world into its map — practise awkward junctions, narrow lanes and the hard spots in your own city before you meet them for real. Written in pure C++26 and compiled to WebAssembly, with its own WebGL 2 renderer: fast, smooth, no install, no account. Click the name and take it for a drive.",
-      "url": "https://maureranton.github.io/driving-simulator.cpp/",
+      "url": "https://drivesim.org",
       "images": [
         "fahrsim-baunatal-2.png"
       ]
