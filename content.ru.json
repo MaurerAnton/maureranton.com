@@ -22,7 +22,7 @@
     {
       "name": "Fahrsim Baunatal 1",
       "description": "Оригинальная версия на TypeScript — тот же 3D-симулятор автошколы на реальных улицах, но нагружает процессор сильнее, чем версия на C++.",
-      "url": "https://maureranton.github.io/driving-simulator/",
+      "url": "https://drivesim-org.github.io/driving-simulator.ts/",
       "icon": "fahrsim.svg"
     },
     {
