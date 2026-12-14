@@ -34,7 +34,13 @@
   ],
   "planned": [
     {
-      "name": "Progressive Chat",
+      "name": "Progressive Engine",
+      "description": "Отдельный 3D игровой движок на чистом C++26 (ветка 4.0 на базе DriveSim) — новая физика мягких и твёрдых тел, прогрессивный стриминг огромных миров и работа без оверхеда нативно и в WebAssembly/WebGL 2 для игр разных жанров.",
+      "url": "https://progressiveengine.org",
+      "icon": "pe-icon.svg"
+    },
+    {
+      "name": "Progressive Chat (2027)",
       "description": "Быстрый и функциональный C++-чат для оркестрации ИИ-агентов — BYOK, чистый C++26, в вебе, на мобильных (Android) и десктопе.",
       "url": "https://progressive.chat",
       "icon": "pc-icon.svg"

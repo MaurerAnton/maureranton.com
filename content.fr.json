@@ -34,7 +34,13 @@
   ],
   "planned": [
     {
-      "name": "Progressive Chat",
+      "name": "Progressive Engine",
+      "description": "Moteur de jeu 3D autonome en C++26 pur (issu de DriveSim 4.0) — nouvelle physique des corps souples et rigides, streaming progressif de mondes et exécution sans surcoût en natif comme en WebAssembly/WebGL 2 pour divers jeux.",
+      "url": "https://progressiveengine.org",
+      "icon": "pe-icon.svg"
+    },
+    {
+      "name": "Progressive Chat (2027)",
       "description": "Un chat C++ rapide et fonctionnel pour orchestrer des agents IA — BYOK, C++26 pur, sur le web, mobile (Android) et bureau.",
       "url": "https://progressive.chat",
       "icon": "pc-icon.svg"

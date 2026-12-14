@@ -10,6 +10,7 @@ Total weight of the rendered page is under 14 kB.
 | `index.html` | The whole site: layout, styles, language switch |
 | `content.en.json`, `content.de.json`, `content.ru.json`, `content.es.json`, `content.fr.json` | Content per language — this is what you edit |
 | `content.json` | English fallback, kept as last resort if every language file fails |
+| `pe-icon.svg` | Project icon for Progressive Engine |
 | `pc-icon.svg` | Project icon for Progressive Chat |
 | `favicon.svg` | Site favicon |
 | `404.html` | Custom "not found" page |
